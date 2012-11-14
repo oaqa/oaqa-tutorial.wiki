@@ -32,17 +32,17 @@ These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to se
 # Migrating your existing UIMA pipeline to CSE
 1. Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
 2. Have to use UIMA-fit hierarchy of cas_consumerimpl annotators etc. in order for it to work in the pipeline
-        - initialize() -> initialize(UimaContext context)
-        - initialize takes argument UimaContext context
-        - instead of processCas() -> process()
+* initialize() -> initialize(UimaContext context)
+* initialize takes argument UimaContext context
+* instead of processCas() -> process()
 
 
 3. Collection reader has to extend AbstractCollectionReader
-        - can not use out-of-the-box UIMA collection readers
-        - implement method getNextElement
-                * returns the next data element in the pipeline
-                * This is instead of using getNext(jcas)
-        - Override and call super of initialize
++ can not use out-of-the-box UIMA collection readers
++ implement method getNextElement
+* returns the next data element in the pipeline
+* This is instead of using getNext(jcas)
++ Override and call super of initialize
 
 
 # FAQ
