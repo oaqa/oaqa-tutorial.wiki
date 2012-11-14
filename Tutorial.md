@@ -1,7 +1,7 @@
 # Prerequisites
 
 * Familiarity with Java.
-* JDK 1.6, Eclipse (Helios+), Maven (desirable).
+* JDK 1.6, Eclipse (Helios+), Maven (desirable), UIMA SDK.
 
 ** Other pages
 * General explanation of YAML
@@ -17,7 +17,9 @@
 ## Configuring an Eclipse project for CSE annotator
 * (hw0) pp. (7-12)
 * (hw1) pp. 1 directory structure
-* Optional: (Installing UIMA SDK (hw1))
+* (Installing UIMA SDK (hw1)) pp. 9
+
+
 
 ## Writing annotator descriptors
 
@@ -27,6 +29,8 @@
 ## Examples
 These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to see how they were migrated see section (Migrating your existing UIMA pipeline to CSE (and here)). 
 ### Example 1 (simple RoomNumberAnnotator)
+
+
 
 ### Example 2 (passing parameters to an annotator)
 # Migrating your existing UIMA pipeline to CSE
@@ -47,6 +51,9 @@ These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to se
 
 # FAQ
 
+# Internal NSFAQ
++ Can we provide a reference to the original homework documents
++ Organization for the wiki: should it be decentralized? (i.e., each wiki is responsible for its own content). Or centralized? (i.e., one big wiki for all the repositories used in the tutorial with references to those repositories). 
 
 # References
 
