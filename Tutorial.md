@@ -10,20 +10,14 @@
 
 # Introduction
 * What is UIMA?
-
 * What is CSE?
-
-
 * Why use CSE?
 
-
-
-# Configuring an Eclipse project for CSE annotator
+# Writing my first CSE annotator
+## Configuring an Eclipse project for CSE annotator
 * (hw0) pp. (7-12)
 * (hw1) pp. 1 directory structure
 * Optional: (Installing UIMA SDK (hw1))
-
-# Writing my first CSE annotator
 
 ## Writing annotator descriptors
 
@@ -34,15 +28,9 @@
 These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to see how they were migrated see section (Migrating your existing UIMA pipeline to CSE (and here)). 
 ### Example 1 (simple RoomNumberAnnotator)
 
-
-
 ### Example 2 (passing parameters to an annotator)
-
-
 # Migrating your existing UIMA pipeline to CSE
-
 1. Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
-
 2. Have to use UIMA-fit hierarchy of cas_consumerimpl annotators etc. in order for it to work in the pipeline
         - initialize() -> initialize(UimaContext context)
         - initialize takes argument UimaContext context
@@ -52,8 +40,8 @@ These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to se
 3. Collection reader has to extend AbstractCollectionReader
         - can not use out-of-the-box UIMA collection readers
         - implement method getNextElement
-                > returns the next data element in the pipeline
-                > This is instead of using getNext(jcas)
+                * returns the next data element in the pipeline
+                * This is instead of using getNext(jcas)
         - Override and call super of initialize
 
 
