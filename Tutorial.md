@@ -30,14 +30,32 @@
 ## Writing annotator code
 
 ## Writing a type system
-
-
+## Examples
+These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to see how they were migrated see section (Migrating your existing UIMA pipeline to CSE (and here)). 
 ### Example 1 (simple RoomNumberAnnotator)
+
+
 
 ### Example 2 (passing parameters to an annotator)
 
 
 # Migrating your existing UIMA pipeline to CSE
+
+1. Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
+
+2. Have to use UIMA-fit hierarchy of cas_consumerimpl annotators etc. in order for it to work in the pipeline
+        - initialize() -> initialize(UimaContext context)
+        - initialize takes argument UimaContext context
+        - instead of processCas() -> process()
+
+
+3. Collection reader has to extend AbstractCollectionReader
+        - can not use out-of-the-box UIMA collection readers
+        - implement method getNextElement
+                > returns the next data element in the pipeline
+                > This is instead of using getNext(jcas)
+        - Override and call super of initialize
+
 
 # FAQ
 
@@ -50,3 +68,4 @@
 [4] Zi HW0 - (hw0)
 [5] Zi HW1 - (hw1)
 [6] Zi HW2 - (hw2)
+[7] [UIMA SDK Tutorial](http://uima.apache.org/d/uimaj-2.4.0/index.html) (USDK)
