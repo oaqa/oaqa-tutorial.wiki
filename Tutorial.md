@@ -26,10 +26,36 @@
 ## Writing annotator code
 
 ## Writing a type system
+
 ## Examples
 These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to see how they were migrated see section (Migrating your existing UIMA pipeline to CSE (and here)). 
 ### Example 1 (simple RoomNumberAnnotator)
+For this example we will only use one type --- RoomNumber. 
 
+```XML
+<?xml version="1.0" encoding="UTF-8" ?>
+  <typeSystemDescription xmlns="http://uima.apache.org/resourceSpecifier">
+    <name>TutorialTypeSystem</name>
+    <description>Type System Definition for the tutorial examples - 
+        as of Exercise 1</description>
+    <vendor>Apache Software Foundation</vendor>
+    <version>1.0</version>
+    <types>
+      <typeDescription>
+        <name>org.apache.uima.tutorial.RoomNumber</name>
+        <description></description>
+        <supertypeName>uima.tcas.Annotation</supertypeName>
+        <features>
+          <featureDescription>
+            <name>building</name>
+            <description>Building containing this room</description>
+            <rangeTypeName>uima.cas.String</rangeTypeName>
+          </featureDescription>
+        </features>
+      </typeDescription>
+    </types>
+  </typeSystemDescription>
+```
 
 
 ### Example 2 (passing parameters to an annotator)
