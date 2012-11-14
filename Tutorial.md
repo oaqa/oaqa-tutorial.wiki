@@ -109,20 +109,22 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
 
 
 ### Example 2 (passing parameters to an annotator)
+
 # Migrating your existing UIMA pipeline to CSE
-1. Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
-2. Have to use UIMA-fit hierarchy of cas_consumerimpl annotators etc. in order for it to work in the pipeline
-* initialize() -> initialize(UimaContext context)
-* initialize takes argument UimaContext context
-* instead of processCas() -> process()
 
+* Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
 
-3. Collection reader has to extend AbstractCollectionReader
-+ can not use out-of-the-box UIMA collection readers
-+ implement method getNextElement
-* returns the next data element in the pipeline
-* This is instead of using getNext(jcas)
-+ Override and call super of initialize
+* Have to use UIMA-fit hierarchy of cas_consumerimpl annotators etc. in order for it to work in the pipeline
+ * initialize() -> initialize(UimaContext context)
+     * initialize takes argument UimaContext context
+ * instead of processCas() -> process()
+
+* Collection reader has to extend AbstractCollectionReader
+    * can not use out-of-the-box UIMA collection readers
+    * implement method getNextElement
+        * returns the next data element in the pipeline
+        * This is instead of using getNext(jcas)
+    * Override and call super of initialize
 
 
 # FAQ
