@@ -60,7 +60,7 @@ For this example we will only use one type --- RoomNumber. You can follow the st
   </typeSystemDescription>
 ```
 
-Next, we will write the main yaml descriptor for the example. 
+Next, we will write the main yaml descriptor for the example. Notice that we are using the same collection-reader and cas consumer from before only we added the phase RoomNumberAnnotator.
 
 ```YAML
 configuration: 
@@ -79,9 +79,12 @@ pipeline:
   - inherit: cas_consumer.AnnotationPrinter
 ```
 
+Now we define the descriptor for the RoomNumberAnnotator by just specifying where the class is located.
+
 ```yaml
 class: org.apache.uima.tutorial.ex1.RoomNumberAnnotator
 ```
+Finally, we write the code for the annotator, taken directly from the UIMA SDK tutorial (link). 
 
 ```java
 package org.apache.uima.tutorial.ex1;
@@ -126,11 +129,9 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
   }
 }
 ```
-
-
+To run simply specify the path of the main descriptor as an argument to the launch configuration. 
 
 ### Example 2 (passing parameters to an annotator)
-
 # Migrating your existing UIMA pipeline to CSE
 
 * Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
