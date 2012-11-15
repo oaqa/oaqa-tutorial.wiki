@@ -35,8 +35,7 @@ These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to se
 ### Example 1 (simple RoomNumberAnnotator)
 For this example we will only use one type --- RoomNumber. You can follow the steps from (Writing a Type System) to add this type. 
 
-
-```XML
+```xml
 <?xml version="1.0" encoding="UTF-8" ?>
   <typeSystemDescription xmlns="http://uima.apache.org/resourceSpecifier">
     <name>TutorialTypeSystem</name>
@@ -61,24 +60,30 @@ For this example we will only use one type --- RoomNumber. You can follow the st
   </typeSystemDescription>
 ```
 
+Next, we will write the main yaml descriptor for the example. 
+
 ```YAML
 configuration: 
   name: oaqa-tutorial
   author: oaqa
 
 collection-reader:
-  inherit: collection_reader.fs-collection-reader
-  file: /data/UIMA_Seminars.txt
-  
+  inherit: collection_reader.filesystem-collection-reader
+  InputDirectory: data/
 pipeline:
   - inherit: ecd.phase  
     name: RoomNumberAnnotator
     options: |
-      - inherit: tutorial.ex1.RoomNumberAnnotator
-  - inherit: cas_consumer.XmiWriterCasConsumer
+      - inherit: tutorial.ex1.RoomNumberAnnotator 
+
+  - inherit: cas_consumer.AnnotationPrinter
 ```
 
-```Java
+```yaml
+class: org.apache.uima.tutorial.ex1.RoomNumberAnnotator
+```
+
+```java
 package org.apache.uima.tutorial.ex1;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -119,8 +124,7 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
       annotation.addToIndexes();
     }
   }
-}
-```
+}```
 
 
 
@@ -130,10 +134,10 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
 
 * Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
 
-* Have to use UIMA-fit hierarchy of cas_consumerimpl annotators etc. in order for it to work in the pipeline
+* Have to use UIMA-fit hierarchy of cas_consumerimpl in order for it to work in the pipeline
  * initialize() -> initialize(UimaContext context)
      * initialize takes argument UimaContext context
- * instead of processCas() -> process()
+ * instead of processCas() -> process(CAS aCas)
 
 * Collection reader has to extend AbstractCollectionReader
     * can not use out-of-the-box UIMA collection readers
