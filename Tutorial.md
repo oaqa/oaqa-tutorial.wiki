@@ -124,7 +124,8 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
       annotation.addToIndexes();
     }
   }
-}```
+}
+```
 
 
 
