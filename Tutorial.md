@@ -33,7 +33,8 @@ These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to se
 
 
 ### Example 1 (simple RoomNumberAnnotator)
-For this example we will only use one type --- RoomNumber. 
+For this example we will only use one type --- RoomNumber. You can follow the steps from (Writing a Type System) to add this type. 
+
 
 ```XML
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -60,12 +61,27 @@ For this example we will only use one type --- RoomNumber.
   </typeSystemDescription>
 ```
 
+```YAML
+configuration: 
+  name: oaqa-tutorial
+  author: oaqa
+
+collection-reader:
+  inherit: collection_reader.fs-collection-reader
+  file: /data/UIMA_Seminars.txt
+  
+pipeline:
+  - inherit: ecd.phase  
+    name: RoomNumberAnnotator
+    options: |
+      - inherit: tutorial.ex1.RoomNumberAnnotator
+  - inherit: cas_consumer.XmiWriterCasConsumer
+```
+
 ```Java
 package org.apache.uima.tutorial.ex1;
-
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import org.apache.uima.analysis_component.JCasAnnotator_ImplBase;
 import org.apache.uima.jcas.JCas;
 import org.apache.uima.tutorial.RoomNumber;
