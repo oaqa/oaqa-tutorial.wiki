@@ -60,6 +60,8 @@ For this example we will only use one type --- RoomNumber. You can follow the st
   </typeSystemDescription>
 ```
 
+Don't forget to add the path of the RoomNumberAnnotator file to you META-INF/types.txt file!
+
 Next, we will write the main yaml descriptor for the example. Notice that we are using the same collection-reader and cas consumer from before only we added the phase RoomNumberAnnotator.
 
 ```YAML
