@@ -159,10 +159,10 @@ To run simply specify the path of the main descriptor as an argument to the laun
 
 # References
 
-[1] (Session 12: Configuration Space Exploration (SE class)) - (SE)
-[2] (Elmer's technical report) - (E)
-[3] (Zi's Slides) - (Z)
-[4] Zi HW0 - (hw0)
-[5] Zi HW1 - (hw1)
-[6] Zi HW2 - (hw2)
-[7] [UIMA SDK Tutorial](http://uima.apache.org/d/uimaj-2.4.0/index.html) (USDK)
+[1] (Session 12: Configuration Space Exploration (SE class)) - (SE)  
+[2] (Elmer's technical report) - (E)  
+[3] (Zi's Slides) - (Z)  
+[4] Zi HW0 - (hw0)  
+[5] Zi HW1 - (hw1)  
+[6] Zi HW2 - (hw2)  
+[7] [UIMA SDK Tutorial](http://uima.apache.org/d/uimaj-2.4.0/index.html) (USDK)  
