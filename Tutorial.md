@@ -18,10 +18,10 @@ According to the Apache [UIMA project page](http://uima.apache.org/index.html):
 > UIMA enables applications to be decomposed into components, for example "language identification" => "language specific segmentation" => "sentence boundary detection" => "entity detection (person/place names etc.)". Each component implements interfaces defined by the framework and provides self-describing metadata via XML descriptor files. The framework manages these components and the data flow between them. Components are written in Java or C++; the data that flows between components is designed for efficient mapping between these languages. 
 
 * CSE & ECD
-** What is ECD?
-See: [uima-ecd project wiki](https://github.com/oaqa/uima-ecd)
-** What is CSE?
-See: [cse-framework project wiki](https://github.com/oaqa/cse-framework)
+  * What is ECD?
+    See: [uima-ecd project wiki](https://github.com/oaqa/uima-ecd).
+  * What is CSE?
+    See: [cse-framework project wiki](https://github.com/oaqa/cse-framework).
 
 
 
@@ -32,12 +32,9 @@ See: [Setting up prerequisites](https://github.com/oaqa/oaqa-tutorial/wiki/Prere
 ### Configuring an Eclipse project
 See: [Configuring an Eclipse project](https://github.com/oaqa/oaqa-tutorial/wiki/Configuring-an-Eclipse-project-for-CSE-annotator)
 
-### (Optional) Persistence/Database?
+### (Optional) Persistence/Database
 
 ### (Optional) UI
-
-## Setting up project
-
 
 ## Writing annotator descriptors
 
