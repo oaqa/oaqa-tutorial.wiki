@@ -15,9 +15,8 @@
 
 # Writing my first CSE annotator
 ## Configuring an Eclipse project for CSE annotator
-* (hw0) pp. (7-12)
-* (hw1) pp. 1 directory structure make sure to note that descriptors/input/etc. resides in the resources dir
-* (Installing UIMA SDK (hw1)) pp. 9
+
+[See](https://github.com/oaqa/oaqa-tutorial/wiki/Configuring-an-Eclipse-project-for-CSE-annotator)
 
 ## Writing annotator descriptors
 
