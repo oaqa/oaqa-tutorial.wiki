@@ -9,6 +9,7 @@
 * Migrating your UIMA project to CSE
 
 # Introduction
+(from cse-tutorial...)
 * What is UIMA?
 * What is CSE?
 * Why use CSE?
@@ -16,7 +17,10 @@
 # Writing my first CSE annotator
 ## Configuring an Eclipse project for CSE annotator
 
-[See](https://github.com/oaqa/oaqa-tutorial/wiki/Configuring-an-Eclipse-project-for-CSE-annotator)
+See: [Configuring a Eclipse project for CSE annotator](https://github.com/oaqa/oaqa-tutorial/wiki/Configuring-an-Eclipse-project-for-CSE-annotator)
+
+
+
 
 ## Writing annotator descriptors
 
