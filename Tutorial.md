@@ -37,7 +37,15 @@ See: [Configuring an Eclipse project](https://github.com/oaqa/oaqa-tutorial/wiki
 ### (Optional) UI
 
 ## Writing annotator descriptors
-An annotator descriptor is a YAML configuration file that describes the class and parameters that are passed to a UIMA annotator. A descriptor can be either a subclass of another annotator descriptor, or may refer to a UIMA annotator class directly. To write an annotator descriptor that inherits from another descriptor you can use the `inherit` field. To write a annotator descriptor that refers to a concrete Java class you can use the `class` field. For example, if RoomAnnotator refers to a concrete class that resides in the package annotators.RoomAnnotator, then the YAML descriptor will look like:
+### Basics
+#### Resources
+An annotator descriptor is a YAML configuration file that describes the class of the UIMA annotator and its parameters. The first line in the descriptor specifies whether it is a subclass of another annotator descriptor, or whether it refers to a UIMA annotator class directly. To write an annotator descriptor that inherits from another descriptor you can use the `inherit` field. 
+
+* inherit: will look for a resource file within the class-path on the path specified by the doted syntax a.b.c => a/b/c.yaml. Inherited parameters. can be overridden directly on the body of the resource file.
+
+* class: will look for the specified class within the class-path, and is intended to be used as a shorthand for classes that do not have configurable parameters.
+
+To write an annotator descriptor that refers to a concrete Java class you can use the `class` field. For example, if RoomAnnotator refers to a concrete class that resides in the package annotators.RoomAnnotator, then the YAML descriptor will look like:
 
 ```xml
 class: annotators.RoomAnnotator
@@ -48,10 +56,34 @@ If you then want to write a descriptor to subclass the RoomAnnotator, say RoomNu
 ```xml
 inherit: descriptors.RoomAnnotator
 ```
+#### Parameters
+Resources on a descriptor are configured using named parameters; any dash-separated string is a valid parameter name except for the reserved keywords: inherit, options, class and pipeline. The actual value of the parameter is either a Java primitive wrapper: Integer, Float, Long, Double, Boolean, or a String. For nested resources compound parameters are passed as Strings that are further parsed within the resource. For example, passing a RegEx pattern as a String parameter to a RoomAnnotator will look like:
+```xml
+class: annotators.RoomAnnotator
 
+pattern: \\b[0-4]\\d[0-2]\\d\\d\\b
+```
 
+#### Cross-opts:
+Combinatorial parameters are specified using the cross-opts mapping and declaring the desired values as elements on a list. For example for the following annotator descriptor:
 
+```xml
+class: annotators.RoomAnnotator
 
+foo: bar
+
+cross-opts:
+    parameter-a: [value100,value200]
+    parameter-b: [value300,value400] 
+```
+
+The configuration on Listing 2 will result in four different configurations of the component: 
+```xml
+[foo:bar, paramterer-a: value100, parameter-b: value300] 
+[foo:bar, paramterer-a: value200, parameter-b: value300]
+[foo:bar, paramterer-a: value100, parameter-b: value400] 
+[foo:bar, paramterer-a: value200, parameter-b: value400]
+```
 
 ## Writing annotator code
 
