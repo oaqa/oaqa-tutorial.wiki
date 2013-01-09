@@ -87,6 +87,8 @@ The configuration on Listing 2 will result in four different configurations of t
 
 ## Writing annotator code
 
+
+
 ## Creating a type system
 
 ## Creating your own pipeline
