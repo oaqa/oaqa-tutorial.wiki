@@ -37,12 +37,27 @@ See: [Configuring an Eclipse project](https://github.com/oaqa/oaqa-tutorial/wiki
 ### (Optional) UI
 
 ## Writing annotator descriptors
+An annotator descriptor is a YAML configuration file that describes the class and parameters that are passed to a UIMA annotator. A descriptor can be either a subclass of another annotator descriptor, or may refer to a UIMA annotator class directly. To write an annotator descriptor that inherits from another descriptor you can use the `inherit` field. To write a annotator descriptor that refers to a concrete Java class you can use the `class` field. For example, if RoomAnnotator refers to a concrete class that resides in the package annotators.RoomAnnotator, then the YAML descriptor will look like:
+
+```xml
+class: annotators.RoomAnnotator
+```
+
+If you then want to write a descriptor to subclass the RoomAnnotator, say RoomNumberAnnotator, the YAML descriptor will look like (assuming that RoomAnnotator.yaml is located in src/main/resources/descriptors/RoomAnnotator):
+
+```xml
+inherit: descriptors.RoomAnnotator
+```
+
+
+
+
 
 ## Writing annotator code
 
-## Writing a type system
+## Creating a type system
 
-## Writing your own pipeline
+## Creating your own pipeline
 
 
 ## Examples
