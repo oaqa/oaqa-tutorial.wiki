@@ -11,12 +11,19 @@
 # Introduction
 (from cse-tutorial...)
 * What is UIMA?
-According to the Apache UIMA project page:
+According to the Apache [UIMA project page](http://uima.apache.org/index.html):
+
 > Unstructured Information Management applications are software systems that analyze large volumes of unstructured information in order to discover knowledge that is relevant to an end user. An example UIM application might ingest plain text and identify entities, such as persons, places, organizations; or relations, such as works-for or located-at.
 
 > UIMA enables applications to be decomposed into components, for example "language identification" => "language specific segmentation" => "sentence boundary detection" => "entity detection (person/place names etc.)". Each component implements interfaces defined by the framework and provides self-describing metadata via XML descriptor files. The framework manages these components and the data flow between them. Components are written in Java or C++; the data that flows between components is designed for efficient mapping between these languages. 
-* What is CSE?
-* Why use CSE?
+
+* CSE & ECD
+** What is ECD?
+See: [uima-ecd project wiki](https://github.com/oaqa/uima-ecd)
+** What is CSE?
+See: [cse-framework project wiki](https://github.com/oaqa/cse-framework)
+
+
 
 # Writing my first CSE annotator
 ## Setting up
@@ -169,6 +176,9 @@ To run simply specify the path of the main descriptor as an argument to the laun
 # Internal NSFAQ
 + Can we provide a reference to the original homework documents
 + Organization for the wiki: should it be decentralized? (i.e., each wiki is responsible for its own content). Or centralized? (i.e., one big wiki for all the repositories used in the tutorial with references to those repositories). 
+
+# Acknowledgements 
+Thanks to Zi Yang (@ziy), Elmer Garduno (@elmerg), and OAQA team members! 
 
 # References
 
