@@ -15,11 +15,14 @@
 * Why use CSE?
 
 # Writing my first CSE annotator
-## Configuring an Eclipse project for CSE annotator
+## Setting up
+### Prerequisites
+See: [Setting up prerequisites](https://github.com/oaqa/oaqa-tutorial/wiki/prerequisites)
+### Configuring an Eclipse project
+See: [Configuring an Eclipse project](https://github.com/oaqa/oaqa-tutorial/wiki/Configuring-an-Eclipse-project-for-CSE-annotator)
 
-See: [Configuring a Eclipse project for CSE annotator](https://github.com/oaqa/oaqa-tutorial/wiki/Configuring-an-Eclipse-project-for-CSE-annotator)
 
-
+## Setting up project
 
 
 ## Writing annotator descriptors
