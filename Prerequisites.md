@@ -68,6 +68,36 @@ That’s the start of your developement. From now on, everthing will become less
 platform specific, and we will show you how to configure the workspace, create your
 Maven project and release it in the rest of the homework
 
+# Installing UIMA SDK
+
+Similar to the installation processes you have gone through for Git and Maven, you
+will install the UIMA binaries and a UIMA Eclipse plug-in. Different from the installation
+instruction you have learned from class or the official tutorial, you DO
+NOT need to download the UIMA SDK, uncompress and copy the archive into the
+Eclipse installation path. In fact, UIMA SDK will be handled by the Maven archetype
+hw1-archetype that we built for you for this task, and the Eclipse plug-in for
+UIMA can be installed with the Eclipse Install New Software function, which is basically
+the same as described in the official tutorial, plus one tiny additional action you
+have to perform to solve the dependency problem during installation.
+
+1. As mentioned in the class and the official UIMA tutorial, you should install
+Eclipse EMF plug-in, but if you strictly followed the instruction from last homework,
+then EMF should have been installed as it is a default component of
+Eclipse Juno for Java Developers. Otherwise, you should install it by yourself.
+
+2. Follow the instruction in subsection 3.1.21 of the Overview & Setup section of
+UIMA Manuals and Guides by adding the UIMA Eclipse Plug-in Update site
+(http://www.apache.org/dist/uima/eclipse-update-site)
+
+3. But, you might encounter a “Cannot satisfy dependency” issue like shown in
+Figure 3.1. You can apply a workaround for this year-long bug2 by only selecting
+the “Apache UIMA Eclipse tooling and runtime support” and unselecting
+the “Apache UIMA-AS (Asynchronous Scaleout) Eclipse tooling” (as shown in
+Figure 3.2), where the latter tool will not be used for this course.
+
+4. After installation, you are able to create or edit UIMA descriptors with a nice
+GUI.
+
 # A Little Configuration
 
 ## Letting m2e know your password
@@ -104,3 +134,5 @@ Remember before you finish editing a Java file, press Ctrl+Shift+F to perform an
 automatic code formation.
 Another optional but useful tool for you to check your code style is the Eclipse
 Checkstyle plug-in. You can learn how to download and install the plug-in at http://eclipse-cs.sourceforge.net/.
+
+
