@@ -22,8 +22,7 @@ According to the Apache [UIMA project page](http://uima.apache.org/index.html):
     See: [uima-ecd project wiki](https://github.com/oaqa/uima-ecd).
   * What is CSE?
     See: [cse-framework project wiki](https://github.com/oaqa/cse-framework).
-
-
+![Three Phase Pipeline][threephasepipeline]
 
 # Getting Started
 ## Setting up
@@ -115,10 +114,15 @@ The configuration on Listing 2 will result in the 2x2 cross-product of configura
 ```
 
 ### CSE pipeline descriptors
+
 #### Configuration
 #### Phases
+
 #### Pipeline
 #### Options
+![In-phase pipeline][inphasepipeline]
+
+![Execution path][executionpathinphasepipeline] 
 #### (Optional) Post-processing
 
 ## Pipeline code
@@ -274,6 +278,6 @@ Thanks to Zi Yang (@ziy), Elmer Garduno (@elmerg), and OAQA team members!
 [6] Zi HW2 - (hw2)  
 [7] [UIMA SDK Tutorial](http://uima.apache.org/d/uimaj-2.4.0/index.html) (USDK)  
 [resources]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/resources.png "resources"
-[inphasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/resources.png "inphasepipeline"
-[executionpathinphasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/resources.png "executionpathinphasepipeline"
-[threephasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/resources.png "resources"
+[inphasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/inphasepipeline.png "inphasepipeline"
+[executionpathinphasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/executionpathinphasepipeline.png "executionpathinphasepipeline"
+[threephasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/threephasepipeline.png "threephasepipeline"
