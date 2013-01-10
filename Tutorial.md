@@ -1,7 +1,6 @@
 # Table of Contents
 
 # Introduction
-(from cse-tutorial...)
 * What is UIMA?
 According to the Apache [UIMA project page](http://uima.apache.org/index.html):
 
@@ -19,12 +18,6 @@ According to the Apache [UIMA project page](http://uima.apache.org/index.html):
 # Getting Started
 ## Setting up
 ### Prerequisites
-
-* (hw0) pp. (7-12)
-* (hw1) pp. 1 directory structure make sure to note that descriptors/input/etc. resides in the resources dir
-* (Installing UIMA SDK (hw1)) pp. 9
-
-
 #### Installing JDK
 
 If you have the latest JDK 6 installed, you could skip this task.
