@@ -121,8 +121,26 @@ automatic code formation.
 Another optional but useful tool for you to check your code style is the Eclipse
 Checkstyle plug-in. You can learn how to download and install the plug-in at http://eclipse-cs.sourceforge.net/.
 
-### Configuring an Eclipse project
-See: [Configuring an Eclipse project](https://github.com/oaqa/oaqa-tutorial/wiki/Configuring-an-Eclipse-project-for-CSE-annotator)
+### Directory structure
+
+Note: need to create generic archetype for CSE project separate from hw1.
+
+The directory structure should like this:
+
+````
+myproject
+ |- pom.xml
+ '- src
+    '- main
+      |- java
+      |  '- **/*.java 
+      '- resources
+         |- mypipeline.yaml /* the entry point for your pipeline */
+         |- **/*.yaml /* all your descriptors go into the resources folder */
+         '- META-INF
+            '- org.uimafit
+               '- types.txt
+```
 
 ### (Optional) Persistence/Database
 
