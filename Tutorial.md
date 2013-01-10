@@ -25,7 +25,7 @@ According to the Apache [UIMA project page](http://uima.apache.org/index.html):
 
 
 
-# Writing my first CSE annotator
+# Getting Started
 ## Setting up
 ### Prerequisites
 See: [Setting up prerequisites](https://github.com/oaqa/oaqa-tutorial/wiki/Prerequisites)
@@ -36,11 +36,35 @@ See: [Configuring an Eclipse project](https://github.com/oaqa/oaqa-tutorial/wiki
 
 ### (Optional) UI
 
-## Writing CSE descriptors
-A CSE descriptor is a YAML configuration file that describes: (1) the class of the UIMA annotator, collection reader, cas consumer, and its parameters, or (2) a CSE pipeline.
+## Writing Extended Configuration Descriptors (ECD)
+[Extended configuration descriptor (ECD)](https://github.com/oaqa/uima-ecd) extends the UIMA and uimaFit to balance between ease-of-use of flexibility. To this end, ECD provides three major features: (1) YAML based descriptors, (2) driver that supports multiple options for a component specified in the descriptor, and (3) driver that supports declarative options for a component.
+
+Similar to collection processing engine descriptor (CPE) in UIMA
+SDK, the key element of ECD is a YAML associative array
+of three elements:
+* collection-reader
+* the actual pipeline, and
+* the optional post-process pipeline
+
+Similar to the UIMA SDK component descriptor (collection reader,pipeline annotator, and cas consumer), the building blocks of ECD are component descriptors (a YAML associative array) defines:
+* The Java class that implements the component,
+* Parameters and values the component requires.
+
 ### Basics
-#### Resources
-When writing a CSE descriptor for a UIMA annotator, the first line specifies whether it is a subclass of another CSE annotator descriptor, or whether it refers to a UIMA annotator class directly. To specify whether the descriptor is a subclass, or refers to an existing class directly one of the following fields will be used:
+#### YAML Format
+[YAML Ain't Markup Language (YAML)](http://yaml.org) is a human-readable data serialization format that provides a simple but rich syntax to represent a data structure, like our component descriptors as well as engine descriptors.
+
+One important aspect of YAML is that indentation matters. Each indentation after a newline forms a block literal, similar to other indentation-sensitive languages such as Python. Also, parameters can be passed to fields using a colon and space. So for example,
+```xml
+configuration: 
+  name: oaqa-tutorial
+  author: oaqa
+```
+
+Here the parameters `name`, and `author` are set to `oaqa-tutorial` and `oaqa` respectively, and are passed as a block to `configuration`.
+
+#### Components
+When writing an ECD for a UIMA annotator, the first line specifies whether it is a subclass of another annotator descriptor, or whether it refers to a UIMA annotator class directly. The first line in an ECD component can contain one of the following:
 
 * inherit: will look for a resource file within the class-path on the path specified by the doted syntax a.b.c => a/b/c.yaml. Inherited parameters. can be overridden directly on the body of the resource file.
 
@@ -77,7 +101,7 @@ cross-opts:
     parameter-b: [value300,value400] 
 ```
 
-The configuration on Listing 2 will result in four different configurations of the component: 
+The configuration on Listing 2 will result in the 2x2 cross-product of configurations of the component: 
 ```xml
 [foo:bar, parameter-a: value100, parameter-b: value300] 
 [foo:bar, parameter-a: value200, parameter-b: value300]
