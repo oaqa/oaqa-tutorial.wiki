@@ -70,17 +70,22 @@ When writing an ECD for a UIMA annotator, the first line specifies whether it is
 
 * class: will look for the specified class within the class-path, and is intended to be used as a shorthand for classes that do not have configurable parameters.
 
-For example, if RoomAnnotator refers to a concrete class that resides in the package annotators.RoomAnnotator, then the YAML descriptor will look like:
+For example, if `bar.yaml` refers to a concrete class `Bar.java` that resides in the package bar with some fixed parameter `fixed-param` set to `a`, then the YAML descriptor will look like:
 
 ```xml
-class: annotators.RoomAnnotator
+# bar.yaml
+class: bar.Bar
+fixed-param: a
 ```
 
-If the descriptor is a subclass of the RoomAnnotator, say RoomNumberAnnotator, the YAML descriptor will look like (assuming that RoomAnnotator.yaml is located in src/main/resources/descriptors/RoomAnnotator):
+If a descriptor `foo.yaml` is a subclass of the `bar.yaml`, the YAML descriptor will look like:
 
 ```xml
-inherit: descriptors.RoomAnnotator
+# foo.yaml
+inherit: bar
+var: [x, y]
 ```
+![resources][resources]
 #### Parameters
 Resources on a descriptor are configured using named parameters; any dash-separated string is a valid parameter name except for the reserved keywords: inherit, options, class and pipeline. The actual value of the parameter is either a Java primitive wrapper: Integer, Float, Long, Double, Boolean, or a String. For nested resources compound parameters are passed as Strings that are further parsed within the resource. For example, passing a RegEx pattern as a String parameter to a RoomAnnotator will look like:
 ```xml
@@ -268,3 +273,7 @@ Thanks to Zi Yang (@ziy), Elmer Garduno (@elmerg), and OAQA team members!
 [5] Zi HW1 - (hw1)  
 [6] Zi HW2 - (hw2)  
 [7] [UIMA SDK Tutorial](http://uima.apache.org/d/uimaj-2.4.0/index.html) (USDK)  
+[resources]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/resources.png "resources"
+[inphasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/resources.png "inphasepipeline"
+[executionpathinphasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/resources.png "executionpathinphasepipeline"
+[threephasepipeline]: https://github.com/oaqa/oaqa-tutorial/raw/master/resources/imgs/resources.png "resources"
