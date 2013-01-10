@@ -37,9 +37,10 @@ See: [Configuring an Eclipse project](https://github.com/oaqa/oaqa-tutorial/wiki
 ### (Optional) UI
 
 ## Writing CSE descriptors
+A CSE descriptor is a YAML configuration file that describes: (1) the class of the UIMA annotator, collection reader, cas consumer, and its parameters, or (2) a CSE pipeline.
 ### Basics
 #### Resources
-A CSE descriptor is a YAML configuration file that describes: (1) the class of the UIMA annotator and its parameters, (2) a collection reader, (3) a cas consumer, or (4) a CSE pipeline. When writing a CSE descriptor for a UIMA annotator, the first line specifies whether it is a subclass of another CSE annotator descriptor, or whether it refers to a UIMA annotator class directly. To specify whether the descriptor is a subclass, or refers to an existing directly one of the following fields will be used:
+When writing a CSE descriptor for a UIMA annotator, the first line specifies whether it is a subclass of another CSE annotator descriptor, or whether it refers to a UIMA annotator class directly. To specify whether the descriptor is a subclass, or refers to an existing class directly one of the following fields will be used:
 
 * inherit: will look for a resource file within the class-path on the path specified by the doted syntax a.b.c => a/b/c.yaml. Inherited parameters. can be overridden directly on the body of the resource file.
 
@@ -63,7 +64,6 @@ class: annotators.RoomAnnotator
 
 pattern: \\b[0-4]\\d[0-2]\\d\\d\\b
 ```
-
 #### Cross-opts:
 Combinatorial parameters are specified using the cross-opts mapping and declaring the desired values as elements on a list. For example for the following annotator descriptor:
 
@@ -79,12 +79,20 @@ cross-opts:
 
 The configuration on Listing 2 will result in four different configurations of the component: 
 ```xml
-[foo:bar, paramterer-a: value100, parameter-b: value300] 
-[foo:bar, paramterer-a: value200, parameter-b: value300]
-[foo:bar, paramterer-a: value100, parameter-b: value400] 
-[foo:bar, paramterer-a: value200, parameter-b: value400]
+[foo:bar, parameter-a: value100, parameter-b: value300] 
+[foo:bar, parameter-a: value200, parameter-b: value300]
+[foo:bar, parameter-a: value100, parameter-b: value400] 
+[foo:bar, parameter-a: value200, parameter-b: value400]
 ```
-## Creating your own pipeline
+
+### CSE pipeline descriptors
+#### Configuration
+#### Phases
+#### Pipeline
+#### Options
+#### (Optional) Post-processing
+
+## Pipeline code
 
 ### Writing collection reader code
 
@@ -92,9 +100,7 @@ The configuration on Listing 2 will result in four different configurations of t
 
 ### Writing cas consumer code
 
-### Creating a type system
-
-### Writing CSE descriptor 
+## Creating a type system
 
 
 ## Examples
