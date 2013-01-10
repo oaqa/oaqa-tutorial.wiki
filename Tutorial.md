@@ -1,12 +1,4 @@
-# Prerequisites
-
-* Familiarity with Java.
-* JDK 1.6, Eclipse (Helios+), Maven (desirable), UIMA SDK.
-
-** Other pages
-* General explanation of YAML
-
-* Migrating your UIMA project to CSE
+# Table of Contents
 
 # Introduction
 (from cse-tutorial...)
@@ -119,6 +111,7 @@ The configuration on Listing 2 will result in the 2x2 cross-product of configura
 #### Phases
 
 #### Pipeline
+
 #### Options
 ![In-phase pipeline][inphasepipeline]
 
