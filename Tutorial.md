@@ -373,6 +373,9 @@ To run simply specify the path of the main descriptor as an argument to the laun
 # Acknowledgements 
 Thanks to Zi Yang (@ziy), Elmer Garduno (@elmerg), and OAQA team members! 
 
+# TODO
+1. Take UIMA GUI screenshots of the output of each example.
+
 # References
 
 [1] (Session 12: Configuration Space Exploration (SE class)) - (SE)  
