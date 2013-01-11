@@ -344,7 +344,9 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
   }
 }
 ```
-To run simply specify the path of the main descriptor as an argument to the launch configuration. 
+To run simply launch ex1.launch by right-clicking it and selecting Run As...-> ex1.
+
+You should now be getting this output:
 
 ### Example 2 (passing parameters to an annotator)
 
@@ -362,8 +364,6 @@ pipeline:
     name: RoomNumberAnnotator
     options: |
       - inherit: tutorial.ex2.RoomNumberAnnotator
-
- 
   - inherit: cas_consumer.XmiWriterCasConsumer
 ```
 
@@ -403,7 +403,6 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
   public void process(JCas aJCas) throws AnalysisEngineProcessException {
     // get document text
     String docText = aJCas.getDocumentText();
-
     // loop over patterns
     for (int i = 0; i < mPatterns.length; i++) {
       Matcher matcher = mPatterns[i].matcher(docText);
@@ -412,15 +411,17 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
         RoomNumber annotation = new RoomNumber(aJCas);
         annotation.setBegin(matcher.start());
         annotation.setEnd(matcher.end());
+        annotation.setBuilding(mLocations[i]);    
         annotation.addToIndexes();
-        annotation.setBuilding(mLocations[i]);
         getContext().getLogger().log(Level.FINEST, "Found: " + annotation);
       }
     }
   }
-
 }
 ```
+To run simply launch ex2.launch by right-clicking it and selecting Run As...-> ex2.
+
+You should now be getting this output:
 # Migrating your existing UIMA pipeline to CSE
 
 * Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
@@ -440,15 +441,13 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
 
 # FAQ
 
-# Internal NSFAQ
-+ Can we provide a reference to the original homework documents
-+ Organization for the wiki: should it be decentralized? (i.e., each wiki is responsible for its own content). Or centralized? (i.e., one big wiki for all the repositories used in the tutorial with references to those repositories). 
 
 # Acknowledgements 
 Thanks to Zi Yang (@ziy), Elmer Garduno (@elmerg), and OAQA team members! 
 
 # TODO
 1. Take UIMA GUI screenshots of the output of each example.
+2. How to create your own launch configuration using a yaml descriptor (ECD-Driver).
 
 # References
 
