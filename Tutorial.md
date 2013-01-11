@@ -347,6 +347,80 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
 To run simply specify the path of the main descriptor as an argument to the launch configuration. 
 
 ### Example 2 (passing parameters to an annotator)
+
+```yaml
+#oaqa-tutorial-ex2.yaml
+configuration: 
+  name: oaqa-tutorial
+  author: oaqa
+
+collection-reader:
+  inherit: collection_reader.fs-collection-reader
+  file: /data/UIMA_Seminars.txt
+pipeline:
+  - inherit: ecd.phase  
+    name: RoomNumberAnnotator
+    options: |
+      - inherit: tutorial.ex2.RoomNumberAnnotator
+
+ 
+  - inherit: cas_consumer.XmiWriterCasConsumer
+```
+
+```java
+package org.apache.uima.tutorial.ex2;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.apache.uima.UimaContext;
+import org.apache.uima.analysis_component.AnalysisComponent;
+import org.apache.uima.analysis_component.JCasAnnotator_ImplBase;
+import org.apache.uima.analysis_engine.AnalysisEngineProcessException;
+import org.apache.uima.jcas.JCas;
+import org.apache.uima.resource.ResourceInitializationException;
+import org.apache.uima.tutorial.RoomNumber;
+import org.apache.uima.util.Level;
+
+public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
+  private Pattern[] mPatterns;
+  private String[] mLocations;
+ 
+  public void initialize(UimaContext aContext) throws ResourceInitializationException {
+    super.initialize(aContext);
+    // Get config. parameter values from oaqa-tutorial-ex2.yaml
+    String[] patternStrings = (String[]) aContext.getConfigParameterValue("Patterns"); 
+    mLocations = (String[]) aContext.getConfigParameterValue("Locations");
+
+    // compile regular expressions
+    mPatterns = new Pattern[patternStrings.length];
+    for (int i = 0; i < patternStrings.length; i++) {
+      mPatterns[i] = Pattern.compile(patternStrings[i]);
+    }
+  }
+
+  /**
+   * @see JCasAnnotator_ImplBase#process(JCas)
+   */
+  public void process(JCas aJCas) throws AnalysisEngineProcessException {
+    // get document text
+    String docText = aJCas.getDocumentText();
+
+    // loop over patterns
+    for (int i = 0; i < mPatterns.length; i++) {
+      Matcher matcher = mPatterns[i].matcher(docText);
+      while (matcher.find()) {
+        // found one - create annotation
+        RoomNumber annotation = new RoomNumber(aJCas);
+        annotation.setBegin(matcher.start());
+        annotation.setEnd(matcher.end());
+        annotation.addToIndexes();
+        annotation.setBuilding(mLocations[i]);
+        getContext().getLogger().log(Level.FINEST, "Found: " + annotation);
+      }
+    }
+  }
+
+}
+```
 # Migrating your existing UIMA pipeline to CSE
 
 * Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
