@@ -246,7 +246,7 @@ These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to se
 
 
 ### Example 1 (simple RoomNumberAnnotator)
-For this example we will only use one type --- RoomNumber. You can follow the steps from (Writing a Type System) to add this type. 
+For this example we will only use one type --- RoomNumber. You can use the existing `TutorialTypeSystem.xml` under `src/main/resources/types/`. 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -273,7 +273,12 @@ For this example we will only use one type --- RoomNumber. You can follow the st
   </typeSystemDescription>
 ```
 
-Don't forget to add the path of the RoomNumberAnnotator file to you META-INF/types.txt file!
+Simply include the `TutorialTypeSystem.xml` file to you META-INF/types.txt file. Your types.txt file should look like:
+
+```xml
+classpath*:types/TutorialTypeSystem.xml
+classpath*:types/SourceDocumentInformation.xml
+```
 
 Next, we will write the main yaml descriptor for the example. Notice that we are using the same collection-reader and cas consumer from before only we added the phase RoomNumberAnnotator.
 
