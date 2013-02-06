@@ -96,13 +96,8 @@ Figure 3.2), where the latter tool will not be used for this course.
 
 ##### Importing Apache UIMA code style template
 
-To development a software as a team, members should always adopt the same code
-conventions to improve the readability and maintainability of the project. We suggest
-you to view the Code Conventions for the Java Programming Language at http://www.oracle.com/technetwork/java/codeconv-138413.html, which
-was published from Oracle. For our course homeworks, you are required to adopt a set
-of more specific coding conventions from Apache UIMA project. Details can be found
-at http://uima.apache.org/codeConventions.html. At the bottom of
-the page, you could find a link to download the Eclipse code style template3.
+Team members developing software should adopt the same code
+conventions to improve the readability and maintainability of the project. Have a look at the Code Conventions for the Java Programming Language at http://www.oracle.com/technetwork/java/codeconv-138413.html . For our course homework, you are required to adopt a the specific coding conventions from Apache UIMA project, here: http://uima.apache.org/downloads/ApacheUima_EclipseCodeStylePrefs.xml . More details: http://uima.apache.org/codeConventions.html.
 
 1. Download the template and save it in your local filesystem.
 
