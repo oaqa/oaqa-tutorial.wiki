@@ -109,6 +109,9 @@ automatic code formation.
 Another optional but useful tool for you to check your code style is the Eclipse
 Checkstyle plug-in. You can learn how to download and install the plug-in at http://eclipse-cs.sourceforge.net/.
 
+### Getting the Code
+Information about getting code into the new, empty, fully configured Eclipse workspace should go here. What steps are needed to get a "HelloQA" simple runnable demo, to prove that things work? I assume some information on a command from Eclipse like "Import->Git->Projects from Git" or "Import->Maven->Check out Maven Projects from SCM"
+
 ### Directory structure
 
 Note: need to create generic archetype for CSE project separate from hw1.
