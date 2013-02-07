@@ -115,8 +115,10 @@ Information about getting code into the new, empty, fully configured Eclipse wor
 ### Directory structure
 
 Note: need to create generic archetype for CSE project separate from hw1.
+Sub-Note: what is hw1?
 
 The directory structure should like this:
+Note: the directory structure of what? What is meant by "all your descriptors"?
 
 ````
 myproject
@@ -134,6 +136,7 @@ myproject
 ```
 
 ### (Optional) Persistence/Database
+Definitely a good idea to at least define OAQA database, what it is, how it is used.
 
 ### (Optional) UI
 
@@ -237,7 +240,7 @@ The configuration on Listing 2 will result in the 2x2 cross-product of configura
 ### Writing cas consumer code
 
 ## Creating a type system
-
+Note: this should come first. Everything after it are things that use the type system. Type system defines the domain: what is the subject matter being processed, and what kind of annotations are being produced, in a pipeline.
 
 ## Examples
 These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to see how they were migrated see section (Migrating your existing UIMA pipeline to CSE (and here)). 
