@@ -1,1 +1,1 @@
-Welcome to the oaqa-tutorial wiki!
+Welcome to the [OAQA tutorial](https://github.com/oaqa/oaqa-tutorial/wiki/Tutorial) wiki!
