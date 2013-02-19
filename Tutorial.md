@@ -236,6 +236,9 @@ The configuration on Listing 2 will result in the 2x2 cross-product of configura
 ![Execution path][executionpathinphasepipeline] 
 #### (Optional) Post-processing
 
+## Creating a type system
+Type system defines the domain: what is the subject matter being processed, and what kind of annotations are being produced, in a pipeline.
+
 ## Pipeline code
 
 ### Writing collection reader code
@@ -244,8 +247,7 @@ The configuration on Listing 2 will result in the 2x2 cross-product of configura
 
 ### Writing cas consumer code
 
-## Creating a type system
-Note: this should come first. Everything after it are things that use the type system. Type system defines the domain: what is the subject matter being processed, and what kind of annotations are being produced, in a pipeline.
+
 
 ## Examples
 These examples are based on the [UIMA SDK tutorial](http://uima.apache.org/d/uimaj-2.4.0/tutorials_and_users_guides.pdf). To see how they were migrated see section (Migrating your existing UIMA pipeline to CSE (and here)). 
@@ -457,7 +459,7 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
 .
 .
 ```
- Look for the fourth line with "TransportServerThreadSupport" and copy the tcp address, in our case: "tcp://your-hostname:61616"; you will use it in later steps.
+ Look for the fourth line with `TransportServerThreadSupport` and copy the tcp address, in our case: `tcp://your-hostname:61616`; you will use it in later steps.
 6. In our example we will run the example RoomNumberAnnotator from the UIMA-AS tutorial, but these instructions will apply to other annotators as well. As with any annotator in the previous examples, the UIMA-AS annotator will be composed of an annotator descriptor and a Java class implementation. However, in addition to these the the UIMA-AS annotator will require an additional _deployment_ descriptor. 
 
  Since currently CSE does not support server-side UIMA-AS annotators, the annotator descriptor will not be a CSE-style yaml file, but a "vanilla" UIMA XML descriptor provided in the UIMA-AS SDK. It will look like:
