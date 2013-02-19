@@ -433,7 +433,145 @@ public class RoomNumberAnnotator extends JCasAnnotator_ImplBase {
 To run simply launch ex2.launch by right-clicking it and selecting Run As...-> ex2.
 
 You should now be getting this output:
+
+### Example (UIMA-ASified RemoteRoomNumberAnnotator)
+
+This example will show you how to run UIMA-AS annotators from within your CSE pipeline. The example will consist of two parts: (1) server-side setup, and (2) client-side setup. Since the server-side configuration is not currently supported by CSE, we will use the standard UIMA-AS SDK. To read more about the purpose and usage of UIMA-AS (http://uima.apache.org/doc-uimaas-what.html).  
+
+#### Server-side
+1. Download UIMA-AS from here: http://mirrors.ibiblio.org/apache//uima//uima-as-2.4.0/uima-as-2.4.0-bin.tar.gz
+2. Decompress into desired directory where you want the remote service to run on.
+3. cd into apache-uima-as-{version} 
+4. Run "export UIMA_HOME=/path/to/directory/apache-uima-as-{version}/" 
+5. Run ./bin/startBroker.sh
+     * This will output:
+```xml
+.
+.
+.
+INFO  BrokerService                  - ActiveMQ 5.4.1 JMS Message Broker (localhost) is starting
+INFO  BrokerService                  - For help or more information please see: http://activemq.apache.org/
+INFO  ManagementContext              - JMX consoles can connect to service:jmx:rmi:///jndi/rmi://localhost:1099/jmxrmi
+* INFO  TransportServerThreadSupport   - Listening for connections at: tcp://your-hostname:61616 *
+.
+.
+```
+    * Look for the fourth line with "TransportServerThreadSupport" and copy the tcp address, in our case: "tcp://your-hostname:61616"; you will use it in later steps.
+6. In our example we will run the example RoomNumberAnnotator from the UIMA-AS tutorial, but these instructions will apply to other annotators as well. As with any annotator in the previous examples, the UIMA-AS annotator will be composed of an annotator descriptor and a Java class implementation. However, in addition to these the the UIMA-AS annotator will require an additional [i]deployment[/i] descriptor. 
+
+    * Since currently CSE does not support server-side UIMA-AS annotators, the annotator descriptor will not be a CSE-style yaml file, but a "vanilla" UIMA XML descriptor provided in the UIMA-AS SDK. It will look like:
+```xml
+<!-- examples/descriptors/tutorial/ex2/RoomNumberAnnotator.xml -->
+<analysisEngineDescription xmlns="http://uima.apache.org/resourceSpecifier" xmlns:xi="http://www.w3.org/2001/XInclude">
+	<frameworkImplementation>org.apache.uima.java</frameworkImplementation>
+	<primitive>true</primitive>
+	<annotatorImplementationName>org.apache.uima.tutorial.ex2.RoomNumberAnnotator</annotatorImplementationName>
+	<analysisEngineMetaData>
+		<name>Room Number Annotator</name>
+		<description>An example annotator that searches for room numbers in the IBM Watson
+			research buildings.</description>
+		<version>1.0</version>
+		<vendor>The Apache Software Foundation</vendor>
+		<configurationParameters>
+			<configurationParameter>
+				<name>Patterns</name>
+				<description>List of room number regular expression
+					pattterns.</description>
+				<type>String</type>
+				<multiValued>true</multiValued>
+				<mandatory>true</mandatory>
+			</configurationParameter>
+			<configurationParameter>
+				<name>Locations</name>
+				<description>List of locations corresponding to the room number
+					expressions specified by the Patterns parameter.</description>
+				<type>String</type>
+				<multiValued>true</multiValued>
+				<mandatory>true</mandatory>
+			</configurationParameter>
+		</configurationParameters>
+		<configurationParameterSettings>
+			<nameValuePair>
+				<name>Patterns</name>
+				<value>
+					<array>
+						<string>\b[0-4]\d-[0-2]\d\d\b</string>
+						<string>\b[G1-4][NS]-[A-Z]\d\d\b</string>
+						<string>\bJ[12]-[A-Z]\d\d\b</string>
+					</array>
+				</value>
+			</nameValuePair>
+			<nameValuePair>
+				<name>Locations</name>
+				<value>
+					<array>
+						<string>Watson - Yorktown</string>
+						<string>Watson - Hawthorne I</string>
+						<string>Watson - Hawthorne II</string>
+					</array>
+				</value>
+			</nameValuePair>
+		</configurationParameterSettings>
+		<typeSystemDescription>
+			<imports>
+				<import location="../ex1/TutorialTypeSystem.xml"/>
+			</imports>
+		</typeSystemDescription>
+		<capabilities>
+			<capability>
+				<inputs></inputs>
+				<outputs>
+					<type>org.apache.uima.tutorial.RoomNumber</type>
+					<feature>org.apache.uima.tutorial.RoomNumber:building</feature>
+				</outputs>
+				<languagesSupported></languagesSupported>
+			</capability>
+		</capabilities>
+		<operationalProperties>
+			<modifiesCas>true</modifiesCas>
+			<multipleDeploymentAllowed>true</multipleDeploymentAllowed>
+			<outputsNewCASes>false</outputsNewCASes>
+		</operationalProperties>
+	</analysisEngineMetaData>
+</analysisEngineDescription>
+```
+
+
+    * The code for the annotator will be exactly the same as the one from Example 2 and can also be found under:(./examples/src/org/apache/uima/tutorial/ex2/RoomNumberAnnotator.java). 
+
+    * Finally, the [i]deployment[/i] descriptor tells the broker from step 5 how to run the annotator:
+```xml
+<!-- ./examples/deploy/as/Deploy_RoomNumberAnnotator.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<analysisEngineDeploymentDescription 
+  xmlns="http://uima.apache.org/resourceSpecifier">
+  
+  <name>Room Number Annotator</name>
+  <description>Deploys the Room Number Annotator Primitive AE</description>
+  
+  <deployment protocol="jms" provider="activemq">
+    <service>
+      <inputQueue endpoint="RoomNumberAnnotatorQueue" brokerURL="tcp://pkdrm:61616"/>
+      <topDescriptor>
+       <import location="../../descriptors/tutorial/ex2/RoomNumberAnnotator.xml"/> 
+      </topDescriptor>
+    </service>
+  </deployment>
+</analysisEngineDeploymentDescription>
+```
+
+#### Client-side:
+For the client-side we can use the same pipeline descriptor from Example 2, only changing the annotator from RoomNumberAnnotator -> RemoteRoomNumberAnnotator. Now, we write the RemoteRoomNumberAnnotator.yaml as follows:
+
+```xml
+
+```
+
+
+
+
 # Migrating your existing UIMA pipeline to CSE
+
 
 * Have to use UIMA-fit style of declaring type system in META-INF/org.uimafit/types.txt (see slides)
 
