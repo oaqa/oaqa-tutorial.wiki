@@ -562,6 +562,11 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
   </deployment>
 </analysisEngineDeploymentDescription>
 ```
+
+Notes:
+    * The `inputQueue endpoint` tag contains the endpoint that will be used by the client-side wrapper to connect with the annotator.
+    * The `location` is the path to the annotator descriptor. 
+
 7. Run `./bin/deployAsyncService.sh ./examples/deploy/as/Deploy_RoomNumberAnnotator.xml` to launch the RoomNumberAnnotator as a remote UIMA-AS service. It should now display this output:
 
 ```xml
