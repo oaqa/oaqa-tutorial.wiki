@@ -444,7 +444,8 @@ This example will show you how to run UIMA-AS annotators from within your CSE pi
 3. cd into apache-uima-as-{version} 
 4. Run "export UIMA_HOME=/path/to/directory/apache-uima-as-{version}/" 
 5. Run ./bin/startBroker.sh
-     * This will output:
+
+ This will output:
 ```xml
 .
 .
@@ -456,10 +457,10 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
 .
 .
 ```
-    * Look for the fourth line with "TransportServerThreadSupport" and copy the tcp address, in our case: "tcp://your-hostname:61616"; you will use it in later steps.
-6. In our example we will run the example RoomNumberAnnotator from the UIMA-AS tutorial, but these instructions will apply to other annotators as well. As with any annotator in the previous examples, the UIMA-AS annotator will be composed of an annotator descriptor and a Java class implementation. However, in addition to these the the UIMA-AS annotator will require an additional [i]deployment[/i] descriptor. 
+ Look for the fourth line with "TransportServerThreadSupport" and copy the tcp address, in our case: "tcp://your-hostname:61616"; you will use it in later steps.
+6. In our example we will run the example RoomNumberAnnotator from the UIMA-AS tutorial, but these instructions will apply to other annotators as well. As with any annotator in the previous examples, the UIMA-AS annotator will be composed of an annotator descriptor and a Java class implementation. However, in addition to these the the UIMA-AS annotator will require an additional _deployment_ descriptor. 
 
-    * Since currently CSE does not support server-side UIMA-AS annotators, the annotator descriptor will not be a CSE-style yaml file, but a "vanilla" UIMA XML descriptor provided in the UIMA-AS SDK. It will look like:
+ Since currently CSE does not support server-side UIMA-AS annotators, the annotator descriptor will not be a CSE-style yaml file, but a "vanilla" UIMA XML descriptor provided in the UIMA-AS SDK. It will look like:
 ```xml
 <!-- examples/descriptors/tutorial/ex2/RoomNumberAnnotator.xml -->
 <analysisEngineDescription xmlns="http://uima.apache.org/resourceSpecifier" xmlns:xi="http://www.w3.org/2001/XInclude">
@@ -537,9 +538,9 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
 ```
 
 
-    * The code for the annotator will be exactly the same as the one from Example 2 and can also be found under:(./examples/src/org/apache/uima/tutorial/ex2/RoomNumberAnnotator.java). 
+ The code for the annotator will be exactly the same as the one from Example 2 and can also be found under:(./examples/src/org/apache/uima/tutorial/ex2/RoomNumberAnnotator.java). 
 
-    * Finally, the [i]deployment[/i] descriptor tells the broker from step 5 how to run the annotator:
+ Finally, the _deployment_ descriptor tells the broker from step 5 how to run the annotator:
 ```xml
 <!-- ./examples/deploy/as/Deploy_RoomNumberAnnotator.xml -->
 <?xml version="1.0" encoding="UTF-8"?>
@@ -566,7 +567,7 @@ Service:Room Number Annotator Initialized. Ready To Process Messages From Queue:
 Press 'q'+'Enter' to quiesce and stop the service or 's'+'Enter' to stop it now.
 Note: selected option is not echoed on the console.
 ```
-The broker is now listening on the port for requests for the RoomNumberAnnotator from the client-side on the RoomNumberAnnotatorQueue endpoint defined in the deployment descriptor from step 6. 
+ The broker is now listening on the port for requests for the RoomNumberAnnotator from the client-side on the RoomNumberAnnotatorQueue endpoint defined in the deployment descriptor from step 6. 
 
 #### Client-side:
 For the client-side we can use the same pipeline descriptor from Example 2, only changing the annotator from RoomNumberAnnotator -> RemoteRoomNumberAnnotator:
