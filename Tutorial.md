@@ -559,7 +559,14 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
   </deployment>
 </analysisEngineDeploymentDescription>
 ```
-7. Run ./bin/deployAsyncService.sh ./examples/deploy/as/Deploy_RoomNumberAnnotator.xml to launch the RoomNumberAnnotator as a remote UIMA-AS service. The broker is now listening on the port for requests for the RoomNumberAnnotator from the client-side. 
+7. Run ./bin/deployAsyncService.sh ./examples/deploy/as/Deploy_RoomNumberAnnotator.xml to launch the RoomNumberAnnotator as a remote UIMA-AS service. It should now display this output:
+
+```xml
+Service:Room Number Annotator Initialized. Ready To Process Messages From Queue:RoomNumberAnnotatorQueue
+Press 'q'+'Enter' to quiesce and stop the service or 's'+'Enter' to stop it now.
+Note: selected option is not echoed on the console.
+```
+The broker is now listening on the port for requests for the RoomNumberAnnotator from the client-side on the RoomNumberAnnotatorQueue endpoint defined in the deployment descriptor from step 6. 
 
 #### Client-side:
 For the client-side we can use the same pipeline descriptor from Example 2, only changing the annotator from RoomNumberAnnotator -> RemoteRoomNumberAnnotator:
@@ -595,7 +602,8 @@ cpctimeout: 5000
 Notes:
 * The class is the path to the wrapper included in uima-ecd. It will be used for all client-side UIMA-AS descriptors.
 * The brokerUrl is the address you copied from step 5. 
-* The e
+* The endpoint is the endpoint defined in the server-side setup.
+
 
 
 
