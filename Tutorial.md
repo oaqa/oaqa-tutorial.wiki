@@ -436,14 +436,14 @@ You should now be getting this output:
 
 ### Example (UIMA-ASified RemoteRoomNumberAnnotator)
 
-This example will show you how to run UIMA-AS annotators from within your CSE pipeline. The example will consist of two parts: (1) server-side setup, and (2) client-side setup. Since the server-side configuration is not currently supported by CSE, we will use the standard UIMA-AS SDK. To read more about the purpose and usage of UIMA-AS (http://uima.apache.org/doc-uimaas-what.html).  
+This example will show you how to run UIMA-AS annotators from within your CSE pipeline. The example will consist of two parts: (1) server-side setup, and (2) client-side setup. Since the server-side configuration is not currently supported by CSE, we will use the standard UIMA-AS SDK. You can read more about the purpose and usage of UIMA-AS [here](http://uima.apache.org/doc-uimaas-what.html).  
 
 #### Server-side
-1. Download UIMA-AS from here: http://mirrors.ibiblio.org/apache//uima//uima-as-2.4.0/uima-as-2.4.0-bin.tar.gz
+1. Download the UIMA AS Asynchronous Scaleout from [here](http://uima.apache.org/downloads.cgi)
 2. Decompress into desired directory where you want the remote service to run on.
 3. cd into apache-uima-as-{version} 
-4. Run "export UIMA_HOME=/path/to/directory/apache-uima-as-{version}/" 
-5. Run ./bin/startBroker.sh
+4. Run `export UIMA_HOME=/path/to/directory/apache-uima-as-{version}/`
+5. Run `./bin/startBroker.sh`
 
  This will output:
 ```xml
@@ -538,7 +538,7 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
 ```
 
 
- The code for the annotator will be exactly the same as the one from Example 2 and can also be found under:(./examples/src/org/apache/uima/tutorial/ex2/RoomNumberAnnotator.java). 
+ The code for the annotator will be exactly the same as the one from Example 2 and can also be found under `./examples/src/org/apache/uima/tutorial/ex2/RoomNumberAnnotator.java`. 
 
  Finally, the _deployment_ descriptor tells the broker from step 5 how to run the annotator:
 ```xml
@@ -552,7 +552,7 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
   
   <deployment protocol="jms" provider="activemq">
     <service>
-      <inputQueue endpoint="RoomNumberAnnotatorQueue" brokerURL="tcp://pkdrm:61616"/>
+      <inputQueue endpoint="RoomNumberAnnotatorQueue" brokerURL="tcp://your-hostname:61616"/>
       <topDescriptor>
        <import location="../../descriptors/tutorial/ex2/RoomNumberAnnotator.xml"/> 
       </topDescriptor>
@@ -560,7 +560,7 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
   </deployment>
 </analysisEngineDeploymentDescription>
 ```
-7. Run ./bin/deployAsyncService.sh ./examples/deploy/as/Deploy_RoomNumberAnnotator.xml to launch the RoomNumberAnnotator as a remote UIMA-AS service. It should now display this output:
+7. Run `./bin/deployAsyncService.sh ./examples/deploy/as/Deploy_RoomNumberAnnotator.xml` to launch the RoomNumberAnnotator as a remote UIMA-AS service. It should now display this output:
 
 ```xml
 Service:Room Number Annotator Initialized. Ready To Process Messages From Queue:RoomNumberAnnotatorQueue
@@ -570,7 +570,7 @@ Note: selected option is not echoed on the console.
  The broker is now listening on the port for requests for the RoomNumberAnnotator from the client-side on the RoomNumberAnnotatorQueue endpoint defined in the deployment descriptor from step 6. 
 
 #### Client-side:
-For the client-side we can use the same pipeline descriptor from Example 2, only changing the annotator from RoomNumberAnnotator -> RemoteRoomNumberAnnotator:
+For the client-side we can use the same pipeline descriptor from Example 2, only changing the annotator from RoomNumberAnnotator to RemoteRoomNumberAnnotator:
 
 ```xml
 #./src/main/resources/oaqa-tutorial-ex2-remote.yaml
@@ -603,7 +603,7 @@ cpctimeout: 5000
 Notes:
 * The class is the path to the wrapper included in uima-ecd. It will be used for all client-side UIMA-AS descriptors.
 * The brokerUrl is the address you copied from step 5. 
-* The endpoint is the endpoint defined in the server-side setup.
+* The endpoint is the endpoint defined in the server-side setup (step 6).
 
 
 
