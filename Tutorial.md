@@ -559,13 +559,43 @@ INFO  ManagementContext              - JMX consoles can connect to service:jmx:r
   </deployment>
 </analysisEngineDeploymentDescription>
 ```
+7. Run ./bin/deployAsyncService.sh ./examples/deploy/as/Deploy_RoomNumberAnnotator.xml to launch the RoomNumberAnnotator as a remote UIMA-AS service. The broker is now listening on the port for requests for the RoomNumberAnnotator from the client-side. 
 
 #### Client-side:
-For the client-side we can use the same pipeline descriptor from Example 2, only changing the annotator from RoomNumberAnnotator -> RemoteRoomNumberAnnotator. Now, we write the RemoteRoomNumberAnnotator.yaml as follows:
+For the client-side we can use the same pipeline descriptor from Example 2, only changing the annotator from RoomNumberAnnotator -> RemoteRoomNumberAnnotator:
 
 ```xml
+#./src/main/resources/oaqa-tutorial-ex2-remote.yaml
+configuration: 
+  name: oaqa-tutorial
+  author: oaqa
+collection-reader:
+  inherit: collection_reader.filesystem-collection-reader
+  InputDirectory: data/
+  
+pipeline:
+  - inherit: ecd.phase  
+    name: RemoteRoomNumberAnnotator
+    options: |
+      - inherit: tutorial.ex2.RemoteRoomNumberAnnotator 
 
+  - inherit: cas_consumer.AnnotationPrinter
 ```
+
+Now, we write the RemoteRoomNumberAnnotator.yaml as follows:
+```xml
+class: edu.cmu.lti.oaqa.ecd.phase.adapter.JMSAdapterWrapper
+brokerUrl: tcp://your-hostname:61616
+endpoint: RoomNumberAnnotatorQueue
+timeout: 5000
+getmetatimeout: 5000
+cpctimeout: 5000
+```
+
+Notes:
+* The class is the path to the wrapper included in uima-ecd. It will be used for all client-side UIMA-AS descriptors.
+* The brokerUrl is the address you copied from step 5. 
+* The e
 
 
 
