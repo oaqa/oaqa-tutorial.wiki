@@ -606,8 +606,9 @@ Notes:
 * The class is the path to the wrapper included in uima-ecd. It will be used for all client-side UIMA-AS descriptors.
 * The brokerUrl is the address you copied from step 5. 
 * The endpoint is the endpoint defined in the server-side setup (step 6).
+* Various timeouts in milliseconds (will add more...)
 
-
+Now you should be able to run the complete pipeline by running `launching/ex2-remote.launch` in Eclipse. The output should be identical to that in Example 2.
 
 
 
