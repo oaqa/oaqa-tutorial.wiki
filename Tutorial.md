@@ -37,11 +37,11 @@ m2e) does need Git (not EGit) and the SCM URI you specified to execute Git comma
 (Don’t know what SCM is? Probably you need to go back to the previous
 task.)
 
-1. Visit http://git-scm.com/downloads to download Git.
+1. Visit the [Git page](http://git-scm.com/downloads) to download Git.
 
-2. You can refer to the Pro Git book for how to install Git for different platforms (at
+2. You can refer to the Pro Git book for [how to install Git for different platforms](
 http://git-scm.com/book/en/Getting-Started-Installing-Git),
-and how to set up Git (at
+and [how to set up Git](
 http://git-scm.com/book/en/Getting-Started-First-Time-Git-Setup).
 
 #### Maven
@@ -54,7 +54,7 @@ could not find the correct installation path of the embedded runtime to execute 
 goals (e.g., deploy, release:prepare, release:perform). If you find a feasible solution to
 get rid of this, please let us know.
 
-1. Download Maven 3.0.4 (Binary, either tar.gz or zip) from http://maven.apache.org/download.html.
+1. Download Maven 3.0.4 (Binary, either tar.gz or zip) from the [Apache Maven project page](http://maven.apache.org/download.html).
 
 2. Follow the installation instructions (for difference platforms) at the bottom of
 the page to install Maven. The first note from the instruction is:
@@ -70,7 +70,7 @@ skip this task. But if you are stuck in a situation where you were told Eclipse 
 missing a plug-in, you might want to return to this section. If you have other packages
 (Eclipse Classic or Eclipse for Java EE Developers), please do not skip this task.
 
-1. Download Eclipse IDE for Java Developers 4.2 at http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/junor.
+1. Download Eclipse IDE for Java Developers 4.2 from the [Eclipse page]( http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/junor).
 
 2. Install Eclipse by simply uncompressing the downloaded package.
 
@@ -81,8 +81,8 @@ will install the UIMA binaries and a UIMA Eclipse plug-in.
 
 
 1. Follow the instruction in subsection 3.1.21 of the Overview & Setup section of
-UIMA Manuals and Guides by adding the UIMA Eclipse Plug-in Update site
-(http://www.apache.org/dist/uima/eclipse-update-site)
+UIMA Manuals and Guides by adding the UIMA Eclipse Plug-in Update site: 
+http://www.apache.org/dist/uima/eclipse-update-site
 
 2. But, you might encounter a “Cannot satisfy dependency” issue like shown in
 Figure 3.1. You can apply a workaround for this year-long bug2 by only selecting
@@ -97,7 +97,7 @@ Figure 3.2), where the latter tool will not be used for this course.
 ##### Importing Apache UIMA code style template
 
 Team members developing software should adopt the same code
-conventions to improve the readability and maintainability of the project. Have a look at the Code Conventions for the Java Programming Language at http://www.oracle.com/technetwork/java/codeconv-138413.html . For our course homework, you are required to adopt a the specific coding conventions from Apache UIMA project, here: http://uima.apache.org/downloads/ApacheUima_EclipseCodeStylePrefs.xml . More details: http://uima.apache.org/codeConventions.html.
+conventions to improve the readability and maintainability of the project. Have a look at the [Code Conventions for the Java Programming Language](http://www.oracle.com/technetwork/java/codeconv-138413.html). We suggest the adoption of the specific coding conventions from Apache UIMA project, here: http://uima.apache.org/downloads/ApacheUima_EclipseCodeStylePrefs.xml . More details can be found [here]( http://uima.apache.org/codeConventions.html)
 
 1. Download the template and save it in your local filesystem.
 
@@ -248,11 +248,11 @@ The configuration on Listing 2 will result in the 2x2 cross-product of configura
 Note: this should come first. Everything after it are things that use the type system. Type system defines the domain: what is the subject matter being processed, and what kind of annotations are being produced, in a pipeline.
 
 ## Examples
-These examples are based on the UIMA SDK tutorial (USDK)(put anchor here), to see how they were migrated see section (Migrating your existing UIMA pipeline to CSE (and here)). 
+These examples are based on the [UIMA SDK tutorial](http://uima.apache.org/d/uimaj-2.4.0/tutorials_and_users_guides.pdf). To see how they were migrated see section (Migrating your existing UIMA pipeline to CSE (and here)). 
 
 
 ### Example 1 (simple RoomNumberAnnotator)
-For this example we will only use one type --- RoomNumber. You can use the existing `TutorialTypeSystem.xml` under `src/main/resources/types/`. 
+For this example we will only use one type: RoomNumber. You can use the existing `TutorialTypeSystem.xml` under `src/main/resources/types/`. 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -590,7 +590,7 @@ pipeline:
   - inherit: cas_consumer.AnnotationPrinter
 ```
 
-Now, we write the RemoteRoomNumberAnnotator.yaml as follows:
+Now, we write the `RemoteRoomNumberAnnotator.yaml` as follows:
 ```xml
 class: edu.cmu.lti.oaqa.ecd.phase.adapter.JMSAdapterWrapper
 brokerUrl: tcp://your-hostname:61616
