@@ -70,7 +70,7 @@ skip this task. But if you are stuck in a situation where you were told Eclipse 
 missing a plug-in, you might want to return to this section. If you have other packages
 (Eclipse Classic or Eclipse for Java EE Developers), please do not skip this task.
 
-1. Download Eclipse IDE for Java Developers 4.2 from the [Eclipse page]( http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/junor).
+1. Download Eclipse IDE for Java Developers 4.2 'Juno' from the [Eclipse page]( http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/junor).
 
 2. Install Eclipse by simply uncompressing the downloaded package.
 
