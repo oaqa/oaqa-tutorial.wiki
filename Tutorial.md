@@ -18,104 +18,35 @@ According to the Apache [UIMA project page](http://uima.apache.org/index.html):
 # Getting Started
 ## Setting up
 ### Prerequisites
-#### Installing JDK
+#### JDK
+1. Visit the [Java SE Downloads page](http://www.oracle.com/technetwork/java/javase/downloads/index.html), and download the most recent, platform-appropriate binary for JDK 6.
+2. Install the JDK from the downloaded executable file.  Note: If you are working in Windows, you will need to set the PATH environment variable manually.
 
-If you have the latest JDK 6 installed, you could skip this task.
-
-1. Visit [Java SE Downloads page](http://www.oracle.com/technetwork/java/javase/downloads/index.html), and choose the platform you are using to download JDK 6 SE35.
-
-2. Install JDK from the executable file if available, and set PATH manually (if you are using a Windows machine). The Java installation page at http://www.oracle.com/technetwork/java/javase/index-137561.html might be useful to you.
-
-#### Installing Git
-
-If you have Git installed, you can skip this task.
-
-You will not need Git (specifically, execute Git goals from command line) in most
-cases, because we will have EGit (the Git plug-in for Eclipse) installed. But sadly,
-there is a case you have to install the Git, when the Maven plug-in for Eclipse (aka
-m2e) does need Git (not EGit) and the SCM URI you specified to execute Git commands.
-(Don’t know what SCM is? Probably you need to go back to the previous
-task.)
-
-1. Visit the [Git page](http://git-scm.com/downloads) to download Git.
-
-2. You can refer to the Pro Git book for [how to install Git for different platforms](
-http://git-scm.com/book/en/Getting-Started-Installing-Git),
-and [how to set up Git](
-http://git-scm.com/book/en/Getting-Started-First-Time-Git-Setup).
+#### git
+1. Visit the [git page](http://git-scm.com/downloads) and download the most recent installer.
+2. Run the installer.
+3. If you've never used git before, the [Pro Git book](http://git-scm.com/book) is an excellent guide.  However, for the impatient, we recommend this [section on setup](http://git-scm.com/book/en/Getting-Started-First-Time-Git-Setup) and any git quickstart guide ([this one](https://git.wiki.kernel.org/index.php/QuickStart) is OK).
 
 #### Maven
+1.  Download the most recent stable version of Maven from the [Apache Maven project page](http://maven.apache.org/download.html).
+2.  Run the installer.  Additional instructions can be found at the bottom of the project page.
 
-If you have Maven installed, you can skip this task.
-Similar to the Git installation, you will not need a standalone (as opposed to the
-m2e plug-in) Maven most of time, since m2e has an embedded Maven runtime by
-default. But we (and some other developpers) found that in some environments, m2e
-could not find the correct installation path of the embedded runtime to execute certain
-goals (e.g., deploy, release:prepare, release:perform). If you find a feasible solution to
-get rid of this, please let us know.
+**Note:** We use a standalone install of Maven because the Eclipse plugin version often runs into annoying build bugs.  Pointing the plugin to a standalone installation has proven to be _much_ more reliable.
 
-1. Download Maven 3.0.4 (Binary, either tar.gz or zip) from the [Apache Maven project page](http://maven.apache.org/download.html).
+#### Eclipse + plugins
+1. Download Eclipse IDE for Java Developers (Indigo or newer) from the [Eclipse Download page](http://www.eclipse.org/downloads/).  (Really, any version that has the Maven plugin already installed)
+2. Install Eclipse by extracting the downloaded package into a directory of your choosing.
+3. See the [tips page](EclipseTips) for instructions on installing plugins.
 
-2. Follow the installation instructions (for difference platforms) at the bottom of
-the page to install Maven. The first note from the instruction is:
-
-Maven is a Java tool, so you must have Java installed in order to
-proceed. More precisely, you need a Java Development Kit (JDK),
-the Java Runtime Environment (JRE) is not sufficient.
-
-#### Eclipse (Git, Maven plug-ins integrated)
-
-If you have an Eclipse IDE for Java Developers with version  3.7, you could probably
-skip this task. But if you are stuck in a situation where you were told Eclipse is
-missing a plug-in, you might want to return to this section. If you have other packages
-(Eclipse Classic or Eclipse for Java EE Developers), please do not skip this task.
-
-1. Download Eclipse IDE for Java Developers 4.2 'Juno' from the [Eclipse page]( http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/junor).
-
-2. Install Eclipse by simply uncompressing the downloaded package.
-
-#### Installing UIMA SDK
-
-Similar to the installation processes you have gone through for Git and Maven, you
-will install the UIMA binaries and a UIMA Eclipse plug-in.
-
-
-1. Follow the instruction in subsection 3.1.21 of the Overview & Setup section of
-UIMA Manuals and Guides by adding the UIMA Eclipse Plug-in Update site: 
-http://www.apache.org/dist/uima/eclipse-update-site
-
-2. But, you might encounter a “Cannot satisfy dependency” issue like shown in
-Figure 3.1. You can apply a workaround for this year-long bug2 by only selecting
-the “Apache UIMA Eclipse tooling and runtime support” and unselecting
-the “Apache UIMA-AS (Asynchronous Scaleout) Eclipse tooling” (as shown in
-Figure 3.2), where the latter tool will not be used for this course.
-
-3. After installation, you are able to create or edit UIMA descriptors with a GUI.
-
-#### Optional (recommended):
-
-##### Importing Apache UIMA code style template
-
-Team members developing software should adopt the same code
-conventions to improve the readability and maintainability of the project. Have a look at the [Code Conventions for the Java Programming Language](http://www.oracle.com/technetwork/java/codeconv-138413.html). We suggest the adoption of the specific coding conventions from Apache UIMA project, here: http://uima.apache.org/downloads/ApacheUima_EclipseCodeStylePrefs.xml . More details can be found [here]( http://uima.apache.org/codeConventions.html)
-
-1. Download the template and save it in your local filesystem.
-
-2. Click Window > Preferences, then go to Java > Code Style > Formatter,
-and click Import.
-
-Remember before you finish editing a Java file, press Ctrl+Shift+F to perform an
-automatic code formation.
-Another optional but useful tool for you to check your code style is the Eclipse
-Checkstyle plug-in. You can learn how to download and install the plug-in at http://eclipse-cs.sourceforge.net/.
+#### UIMA SDK
+Follow the instructions under "Install UIMA SDK" at the [Apache UIMA page](http://uima.apache.org/doc-uima-examples.html).  See the [Eclipse tips](EclipseTips) page for instructions on installing the UIMA plugins.
 
 ### Getting the Code for the Tutorial Project
-Information about getting code into the new, empty, fully configured Eclipse workspace should go here. What steps are needed to get a "HelloQA" simple runnable demo, to prove that things work? I assume some information on a command from Eclipse like "Import->Git->Projects from Git" or "Import->Maven->Check out Maven Projects from SCM" or "Import->Maven->Materialize Maven Projects from SCM" or maybe a "git clone" operation.
+Run  ```git clone https://github.com/oaqa/oaqa-tutorial.git``` in your preferred project directory.
 
-Here is an example of instructions for getting code for another Github project:
-  [OneBusAway Import Instructions](https://github.com/OneBusAway/onebusaway/wiki/Importing-source-code-into-Eclipse)
+Open Eclipse and specify the same project directory as your workspace.  Once Eclipse is open, go to the workbench and File > Import > Existing Projects into Workspace.  Set the root directory as your workspace directory.  The tutorial project should show up in the "Projects" box, make sure its checkbox is checked and click Finish.
 
-This may also need to contain a section on the basics of Git, project information in a location on GitHub, and possibly information on Maven as well, things like Group Id, Artifact ID, Version. Depends on what method above is used.
+(This may also need to contain a section on the basics of Git, project information in a location on GitHub, and possibly information on Maven as well, things like Group Id, Artifact ID, Version. Depends on what method above is used.)
 
 ### Directory structure
 
