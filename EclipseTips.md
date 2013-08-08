@@ -1,5 +1,3 @@
-# Eclipse Tips 
-
 Tips on getting your Eclipse environment set up.
 
 ## Plugins
