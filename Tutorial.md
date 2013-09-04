@@ -212,7 +212,7 @@ For this example we will only use one type: RoomNumber. You can use the existing
   </typeSystemDescription>
 ```
 
-Simply include the `TutorialTypeSystem.xml` file to you META-INF/types.txt file. Your types.txt file should look like:
+Simply include the `TutorialTypeSystem.xml` file to you META-INF/org.uimafit/types.txt file. Your types.txt file should look like:
 
 ```xml
 classpath*:types/TutorialTypeSystem.xml
