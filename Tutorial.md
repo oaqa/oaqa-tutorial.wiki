@@ -44,7 +44,7 @@ Follow the instructions under "Install UIMA SDK" at the [Apache UIMA page](http:
 ### Getting the Code for the Tutorial Project
 Run  ```git clone https://github.com/oaqa/oaqa-tutorial.git``` in your preferred project directory.
 
-Open Eclipse and specify the same project directory as your workspace.  Once Eclipse is open, go to the workbench and File > Import > Existing Projects into Workspace.  Set the root directory as your workspace directory.  The tutorial project should show up in the "Projects" box, make sure its checkbox is checked and click Finish.
+Open Eclipse and specify the same project directory as your workspace.  Once Eclipse is open, go to the workbench and File > Import > General/Existing Projects into Workspace.  Set the root directory as your workspace directory.  The tutorial project should show up in the "Projects" box, make sure its checkbox is checked and click Finish.
 
 (This may also need to contain a section on the basics of Git, project information in a location on GitHub, and possibly information on Maven as well, things like Group Id, Artifact ID, Version. Depends on what method above is used.)
 
