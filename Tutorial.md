@@ -219,7 +219,7 @@ classpath*:types/TutorialTypeSystem.xml
 classpath*:types/SourceDocumentInformation.xml
 ```
 
-Next, we will write the main yaml descriptor for the example. Notice that we are using the same collection-reader and cas consumer from before only we added the phase RoomNumberAnnotator.
+Next, we will write the main yaml descriptor for the example. Notice that we are using the same collection-reader and cas consumer from before only we added the phase RoomNumberAnnotator. (src/main/resources/META-INF/oaqa-tutorial-ex1.yaml)
 
 ```YAML
 configuration: 
@@ -238,12 +238,12 @@ pipeline:
   - inherit: cas_consumer.AnnotationPrinter
 ```
 
-Now we define the descriptor for the RoomNumberAnnotator by just specifying where the class is located.
+Now we define the descriptor for the RoomNumberAnnotator by just specifying where the class is located. (src/main/resources/tutorial.ex1/RoomNumberAnnotator.yaml)
 
 ```yaml
 class: org.apache.uima.tutorial.ex1.RoomNumberAnnotator
 ```
-Finally, we write the code for the annotator, taken directly from the UIMA SDK tutorial (link). 
+Finally, we write the code for the annotator, taken directly from the UIMA SDK tutorial (link). (src/main/java/org.apache.uima.tutorial.ex1/RoomNumberAnnotator.java)
 
 ```java
 package org.apache.uima.tutorial.ex1;
