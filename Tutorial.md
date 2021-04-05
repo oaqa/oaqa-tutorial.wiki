@@ -56,7 +56,7 @@ Sub-Note: what is hw1?
 The directory structure should like this:
 Note: the directory structure of what? What is meant by "all your descriptors"?
 
-````
+```
 myproject
  |- pom.xml
  '- src
